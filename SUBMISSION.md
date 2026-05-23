@@ -57,9 +57,17 @@ sharing flow in both directions.
 
 ## Live URL
 
-> **To be filled in after deployment.** The build is Vercel-ready — see the "Deploy
-> to Vercel" section of [README.md](./README.md). Once deployed, paste
-> the URL into `LIVE_URL.txt`.
+**https://document-editor-peach.vercel.app/** (also in [`LIVE_URL.txt`](./LIVE_URL.txt))
+
+Source: **https://github.com/Shazam-khan/Document-editor**
+
+Smoke-tested against the deployed build:
+- Unauthenticated `/` → redirects to `/login` (307)
+- Login as alice → cookie session set, `/api/auth/me` returns her user
+- Alice's owned docs include "Welcome to Ajaia Docs"
+- Bob logs in → same doc appears under "Shared with you", owner shown as Alice
+
+So end-to-end auth, sharing, and persistence are all working against Neon.
 
 ## Walkthrough video
 
@@ -77,7 +85,7 @@ sharing flow in both directions.
 | Document owner + grant access + visible distinction | ✅ Owner badge / Shared badge on dashboard, owner-only share dialog |
 | Persistence across refresh              | ✅ Prisma + Postgres (Neon, shared between local dev and production)    |
 | Setup + run instructions                | ✅ `README.md`                                                          |
-| Live deployment                         | 🟡 Vercel-ready, needs one-click deploy                                  |
+| Live deployment                         | ✅ https://document-editor-peach.vercel.app/                             |
 | Validation + error handling             | ✅ Zod schemas on all routes, central `errorResponse` helper             |
 | At least one meaningful automated test  | ✅ 14 tests across rendering + permission boundary                       |
 | Architecture note                       | ✅ `ARCHITECTURE.md`                                                     |
@@ -86,7 +94,4 @@ sharing flow in both directions.
 
 ## What's incomplete
 
-- **Live URL** — the code is fully deployment-ready; deploying requires
-  signing into the candidate's own Vercel + Neon accounts. Steps are in the
-  README.
-- **Walkthrough video** — to be recorded after deployment.
+- **Walkthrough video** — to be recorded; URL will be added to `VIDEO_URL.txt`.

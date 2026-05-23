@@ -5,6 +5,9 @@ built as the Ajaia AI-Native Full Stack take-home. Next.js full-stack app with
 a TipTap rich-text editor, email/password auth with open signup, role-based
 document sharing, and exports.
 
+**Live**: https://document-editor-peach.vercel.app/
+**Source**: https://github.com/Shazam-khan/Document-editor
+
 ## What works end-to-end
 
 - **Auth** — email/password signup + sign in (tabbed form on the landing page), cookie sessions
