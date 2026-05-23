@@ -120,14 +120,20 @@ tests/
 
 ## What I'd build next with 2-4 more hours
 
-1. Yjs + a tiny WebSocket relay for real multi-user editing — TipTap has
-   first-class Yjs support, so the lift is mainly the transport.
-2. Version history — append a row to a `DocumentVersion` table on each
-   auto-save (debounced) and a sidebar to restore.
-3. Server-side PDF rendering via `@sparticuz/chromium` so the export is a
-   real download, not a print dialog.
-4. Commenter role (between Viewer and Editor) once we have a comments feature
-   to plug into.
+1. **Improve session management** — currently iron-session signed cookies
+   with no expiry, refresh, or device list. Move to short-lived sessions
+   with refresh-on-activity, add a "sign out of all devices" action, and
+   add CSRF protection on mutating routes.
+2. **Image embeds in documents** — paste/upload images directly into the
+   editor (TipTap has an Image extension). Upload pipeline would put the
+   binary in S3 (or Vercel Blob), store the URL in the doc content, and
+   render inline.
+3. **Commenter role** — a third role between Viewer and Editor that can
+   read the document and leave inline comments on selected text, but
+   can't change the doc itself. Needs a `Comment` model
+   (`documentId, userId, anchor, body, resolvedAt`) and a sidebar UI for
+   threads, plus a permission tier in `permissions.ts` so commenting
+   doesn't grant edit access.
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for the design rationale and
 [AI_WORKFLOW.md](./AI_WORKFLOW.md) for how AI was used during this build.

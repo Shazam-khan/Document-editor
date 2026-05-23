@@ -2,7 +2,7 @@
 
 ## Goals and constraints
 
-This is a 4-6 hour build. The brief asks for a "lightweight collaborative
+This is a 4 hour build. The brief asks for a "lightweight collaborative
 document editor inspired by Google Docs" with creation, editing, file upload,
 sharing, persistence, and shippability. The optimization is **depth on a few
 core flows, not breadth on Google Docs feature parity**.
