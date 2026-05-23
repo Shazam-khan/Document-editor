@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body { @apply bg-neutral-50 text-ink; }
+
+/* TipTap content styling */
+.tiptap { @apply outline-none; }
+.tiptap p { @apply my-2; }
+.tiptap h1 { @apply text-3xl font-bold mt-4 mb-2; }
+.tiptap h2 { @apply text-2xl font-semibold mt-3 mb-2; }
+.tiptap h3 { @apply text-xl font-semibold mt-2 mb-1; }
+.tiptap ul { @apply list-disc pl-6 my-2; }
+.tiptap ol { @apply list-decimal pl-6 my-2; }
+.tiptap blockquote { @apply border-l-4 border-neutral-300 pl-4 italic my-2 text-neutral-600; }
+.tiptap code { @apply bg-neutral-100 px-1 py-0.5 rounded text-sm font-mono; }
+.tiptap pre { @apply bg-neutral-900 text-neutral-50 p-3 rounded my-2 overflow-x-auto; }
+.tiptap pre code { @apply bg-transparent text-inherit p-0; }
+.tiptap u { text-decoration: underline; }
+.tiptap a { @apply text-blue-600 underline; }
+
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9ca3af;
+  pointer-events: none;
+  height: 0;
+}
